@@ -47,6 +47,7 @@ public class MainPage {
             Thread.sleep(waitSeconds * 1000L);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+
         }
     }
 }
