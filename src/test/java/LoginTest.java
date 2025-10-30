@@ -1,8 +1,6 @@
 import io.restassured.RestAssured;
 import io.restassured.response.Response;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.*;
 
 import static java.net.HttpURLConnection.HTTP_ACCEPTED;
 import static org.hamcrest.Matchers.equalTo;
@@ -16,8 +14,8 @@ public class LoginTest extends BaseTest {
     private static String accessToken;
     private static Response response;
 
-    @BeforeClass
-    public static void setUp(){
+    @Before
+    public void setUp(){
 
         RestAssured.baseURI = BASE_URI;
 
@@ -77,8 +75,8 @@ public class LoginTest extends BaseTest {
                 registerPage.waitOfBurgerHeader() && registerPage.getBurgerHeader().isDisplayed());
     }
 
-    @AfterClass
-    public static void deleteUser(){
+    @After
+    public void deleteUser(){
         try {
             if (response != null) {
                 UserDeleteStep.deleteUser(accessToken)

@@ -1,3 +1,4 @@
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -30,7 +31,7 @@ public class RegisterPage {
     public RegisterPage(WebDriver driver) {
         this.driver = driver;
     }
-
+    @Step("открываем главную страницу")
     public void openPage() {
         driver.get(URL);
     }
@@ -44,45 +45,55 @@ public class RegisterPage {
     public WebElement getBurgerHeader() {
         return driver.findElement(burgerHeader);
     }
-
+    @Step("вводим логин для авторизации")
     public void fillLoginEmail(String name) {
         driver.findElement(loginEmail).sendKeys(name);
     }
+    @Step("клик на кнопку личный кабинет")
     public void clickProfileButton() {
         driver.findElement(profileButton).click();
     }
+    @Step("клик на кнопку регистрации")
     public void clickRegisterButton() {
         driver.findElement(registerButton).click();
     }
+    @Step("клик на кнопку Войти на странице регистрации")
     public void clickRegisterInputButton() {
         driver.findElement(registerInputButton).click();
     }
-
+    @Step("вводим имя пользователя для регистрации")
     public void fillNameField(String name) {
         driver.findElement(registerName).sendKeys(name);
     }
+    @Step("вводим email пользователядля регистрации")
     public void fillEmailField(String email) {
         driver.findElement(registerEmail).sendKeys(email);
     }
+    @Step("вводим пароль пользователя для регистрации")
     public void fillPasswordField(String password) {
         driver.findElement(registerPassword).sendKeys(password);
     }
+    @Step("вводим пароль для авторизации")
     public void fillLoginPassword(String password) {
         driver.findElement(loginPassword).sendKeys(password);
     }
+    @Step("клик на кнопку Зарегистрироваться после полей")
     public void clickRegisterButtonAfterFields() {
         driver.findElement(registerButtonAfterFields).click();
     }
+    @Step("клик на кнопку Войти на главной странице")
     public void clickInputButtonOnMainPage() {
         driver.findElement(inputButtonOnMainPage).click();
     }
+    @Step("клик на кнопку Войти после авторизации")
     public void clickInputButtonAfterLogin() {
         driver.findElement(inputButtonAfterLogin).click();
     }
+    @Step("клик на кнопку Восстановить пароль")
     public void clickRecoveryPassword() {
         driver.findElement(recoveryPassword).click();
     }
-
+    @Step("дождаться текста Вход")
     public boolean waitOfInputTime() {
         try {
             new WebDriverWait(driver, Duration.ofSeconds(15))
@@ -92,7 +103,7 @@ public class RegisterPage {
             return false;
         }
     }
-
+    @Step("дождаться текста Некорректный пароль")
     public boolean waitOfincorrectPassword(){
         try {
             new WebDriverWait(driver, Duration.ofSeconds(5))
@@ -102,7 +113,7 @@ public class RegisterPage {
             return false;
         }
     }
-
+    @Step("дождаться текста Соберите бургер")
     public boolean waitOfBurgerHeader(){
         try {
             new WebDriverWait(driver, Duration.ofSeconds(5))
